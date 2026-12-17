@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <style>
+    body { background-color: #111; color: white; text-align: center; font-family: sans-serif; }
+    .grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px; padding: 6px; }
+    iframe { width: 180px; height: 100px; border: none; border-radius: 6px; }
+  </style>
+</head>
+<body>
+  <h2>Multi-Watch Auto Loop (500 Streams)</h2>
+  <div class="grid" id="video-grid"></div>
+
+  <script>
+    const grid = document.getElementById('video-grid');
+    const videoId = 'SeDtmWbg-Ck';
+    const totalStreams = 500;
+    const srcUrl = `https://www.youtube.com/embed/${videoId}?autoplay=1&mute=1&playsinline=1&loop=1&playlist=${videoId}`;
+
+    const fragment = document.createDocumentFragment();
+    for (let i = 0; i < totalStreams; i++) {
+      const iframe = document.createElement('iframe');
+      iframe.src = srcUrl;
+      iframe.allow = 'autoplay';
+      fragment.appendChild(iframe);
+    }
+    grid.appendChild(fragment);
+  </script>
+</body>
+</html>
